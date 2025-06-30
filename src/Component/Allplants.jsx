@@ -11,6 +11,10 @@ const Allplants = () => {
   // };
   return (
     <div className="w-10/12 mx-auto">
+      <section className="w-10/12 mx-auto my-10 text-center space-y-2">
+        <h1 className="text-4xl font-bold">All Plants</h1>
+      </section>
+      <section></section>
       <section className="space-y-5 gap-5 my-10 justify-center grid grid-cols-2">
         {data.map((plants) => (
           <div className=" w-[550px] flex gap-4 justify-between items-center shadow-lg p-5 bg-[#F4F3F0] rounded-2xl">
