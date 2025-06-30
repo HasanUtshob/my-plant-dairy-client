@@ -1,6 +1,6 @@
 import React, { use } from "react";
 import { AuthContext } from "../Context/AuthContext";
-import { useLocation, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import Swal from "sweetalert2";
 
 const Login = () => {
@@ -64,14 +64,6 @@ const Login = () => {
         console.log(result.user);
         const form = location?.state?.form?.pathname || "/";
         navigate(form, { replace: true });
-        Swal.fire({
-          position: "top-end",
-          icon: "success",
-          title: "Logging Succesfully",
-          showConfirmButton: false,
-          timer: 1500,
-        });
-
         const userInfo = {
           email: result.user?.email,
           name: result.user?.displayName,
@@ -93,12 +85,12 @@ const Login = () => {
               Swal.fire({
                 position: "top-end",
                 icon: "success",
-                title: "Account Created Successfully",
+                title: "Account LoggedIn Successfully",
                 showConfirmButton: false,
                 timer: 1500,
               });
             }
-            console.log(data);
+            // console.log(data);
           });
       })
       .catch((error) => console.log(error));
@@ -230,12 +222,12 @@ const Login = () => {
           </div>
           <div className="flex items-center justify-between mt-4">
             <span className="w-1/5 border-b dark:border-gray-600 md:w-1/4"></span>
-            <a
+            <Link
               className="text-xs text-gray-500 uppercase dark:text-gray-400 hover:underline"
-              href="#"
+              to="/registration"
             >
               or sign up
-            </a>
+            </Link>
             <span className="w-1/5 border-b dark:border-gray-400 md:w-1/4"></span>
           </div>
         </div>
