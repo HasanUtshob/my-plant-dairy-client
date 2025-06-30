@@ -172,7 +172,7 @@ const Addplants = () => {
             </fieldset>
           </div>
 
-          <button className="btn btn-block" type="submit">
+          <button className="btn btn-block my-5" type="submit">
             Submit
           </button>
         </form>
