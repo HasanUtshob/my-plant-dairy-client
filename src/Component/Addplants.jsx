@@ -125,6 +125,18 @@ const Addplants = () => {
               </select>
             </fieldset>
             <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
+              <label className="label font-bold">Health Status</label>
+              <select
+                className="border rounded-lg px-3 py-2 mt-1 mb-5 text-sm w-full text-black focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                id="HealthStatus"
+                name="HealthStatus"
+              >
+                <option value="easy">Very Good</option>
+                <option value="moderate">Medium</option>
+                <option value="difficult">Very Bad</option>
+              </select>
+            </fieldset>
+            <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
               <label className="label font-bold">Category</label>
               <select
                 className="border rounded-lg px-3 py-2 mt-1 mb-5 text-sm w-full text-black focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
