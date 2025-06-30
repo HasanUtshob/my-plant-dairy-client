@@ -1,4 +1,3 @@
-import React from "react";
 import Banner from "./Banner";
 import NewPlant from "./NewPlant";
 import { useLoaderData } from "react-router";
@@ -7,6 +6,14 @@ import FriendlyTree from "./FriendlyTree";
 
 const Home = () => {
   const data = useLoaderData();
+  // const [theme, setTheme] = useState("bg-white");
+  // const changeTheme = () => {
+  //   if (theme === "bg-white") {
+  //     setTheme("bg-black");
+  //   } else {
+  //     setTheme("bg-white");
+  //   }
+  // };
   return (
     <div>
       {/* Slider Section */}

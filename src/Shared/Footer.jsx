@@ -11,11 +11,7 @@ const Footer = () => {
             src="https://i.ibb.co/N2n8gZBd/output-onlinepngtools.png"
             alt=""
           />
-          <p className="font-bold">
-            Your Plants, Your Story
-            <br />
-            Providing reliable tech since 2025
-          </p>
+          <p className="font-bold">Your Plants, Your Story</p>
           <p>Copyright © {new Date().getFullYear()} - All right reserved</p>
         </aside>
         <nav>

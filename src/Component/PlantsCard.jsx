@@ -14,9 +14,11 @@ const PlantsCard = ({ data }) => {
               <img className="w-full" src={plants?.img} alt="plants" />
             </figure>
             <div className="">
-              <h2 className="card-title text-2xl">{plants?.name}</h2>
-              <h2 className="font-medium">Categorie: {plants?.category}</h2>
-              <h2 className="font-medium">
+              <h2 className="card-title text-2xl text-black">{plants?.name}</h2>
+              <h2 className="font-medium text-black">
+                Categorie: {plants?.category}
+              </h2>
+              <h2 className="font-medium text-black">
                 Water Frequency: {plants?.plantsWater}
               </h2>
             </div>
