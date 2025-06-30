@@ -18,3 +18,8 @@
 .delay-200 {
   animation-delay: 0.2s;
 }
+
+.active {
+  background-color: gray;
+  color: aliceblue;
+}

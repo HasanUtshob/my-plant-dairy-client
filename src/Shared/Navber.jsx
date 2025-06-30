@@ -89,7 +89,7 @@ const Navber = () => {
         </ul>
       </div>
       {user ? (
-        <div className="dropdown dropdown-end ml-96 ">
+        <div className="navbar-end dropdown dropdown-bottom">
           <div
             tabIndex={0}
             role="button"
