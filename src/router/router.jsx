@@ -10,6 +10,7 @@ import Myplants from "../Component/Myplants";
 import PlantDetails from "../Component/PlantDetails";
 import PlantUpdate from "../Component/PlantUpdate";
 import MyProfile from "../Component/MyProfile";
+import Notfound from "../Component/Notfound";
 
 export const router = createBrowserRouter([
   {
@@ -77,6 +78,10 @@ export const router = createBrowserRouter([
             <MyProfile></MyProfile>
           </Privateroutes>
         ),
+      },
+      {
+        path: "*",
+        element: <Notfound></Notfound>,
       },
     ],
   },
