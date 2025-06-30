@@ -1,8 +1,12 @@
 import React from "react";
 import Banner from "./Banner";
 import NewPlant from "./NewPlant";
+import { useLoaderData } from "react-router";
+import MistakeSection from "./MistakeSection";
+import FriendlyTree from "./FriendlyTree";
 
 const Home = () => {
+  const data = useLoaderData();
   return (
     <div>
       {/* Slider Section */}
@@ -11,7 +15,13 @@ const Home = () => {
       </section>
       {/* New Plants Section */}
       <section className="mb-24 w-10/12 mx-auto">
-        <NewPlant></NewPlant>
+        <NewPlant data={data}></NewPlant>
+      </section>
+      <section>
+        <MistakeSection></MistakeSection>
+      </section>
+      <section>
+        <FriendlyTree></FriendlyTree>
       </section>
     </div>
   );

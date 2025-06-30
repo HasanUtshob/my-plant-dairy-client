@@ -1,8 +1,52 @@
-import React from "react";
+import React, { use, useEffect, useState } from "react";
+import { AuthContext } from "../Context/AuthContext";
+import Swal from "sweetalert2";
 
 const Addplants = () => {
+  const { user } = use(AuthContext);
+  const [Userdata, setUserdata] = useState(null);
+  // console.log(Userdata);
+
+  useEffect(() => {
+    if (!user?.email || Userdata) return;
+    const encodedEmail = encodeURIComponent(user.email);
+    fetch(`http://localhost:3000/users/${encodedEmail}`)
+      .then((res) => res.json())
+      .then((data) => setUserdata(data));
+  }, [user?.email, Userdata]);
+
+  const handlePlants = (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const Plant = new FormData(form);
+    const newPlant = Object.fromEntries(Plant.entries());
+    console.log(newPlant);
+
+    // send Data our Database
+
+    fetch("http://localhost:3000/plants", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+      },
+      body: JSON.stringify(newPlant),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.insertedId) {
+          Swal.fire({
+            position: "top-end",
+            icon: "success",
+            title: "Plant Added Succesfully",
+            showConfirmButton: false,
+            timer: 1500,
+          });
+        }
+      });
+  };
+
   return (
-    <section className="w-10/12 mx-auto p-24 bg-[#F4F3F0]">
+    <section className="w-10/12 mx-auto my-24 p-24 bg-[#F4F3F0]">
       <div className="  text-center space-y-2 p-5">
         <h1 className="text-4xl font-bold">Add New Plant</h1>
         <p>
@@ -14,7 +58,7 @@ const Addplants = () => {
         </p>
       </div>
       <div className="">
-        <form onSubmit={``}>
+        <form onSubmit={handlePlants}>
           <div className="grid grid-cols-2 gap-4">
             <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
               <label className="label font-bold">Plant Name</label>
@@ -22,7 +66,7 @@ const Addplants = () => {
                 type="text"
                 className="input w-full"
                 name="name"
-                placeholder="Name of Coffee"
+                placeholder="Name of Plant"
               />
             </fieldset>
             <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4 my-2">
@@ -31,6 +75,7 @@ const Addplants = () => {
                 type="url"
                 required
                 placeholder="https://"
+                name="img"
                 className="w-full py-2 input"
                 pattern="^(https?://)?([a-zA-Z0-9]([a-zA-Z0-9\-].*[a-zA-Z0-9])?\.)+[a-zA-Z].*$"
                 title="Must be valid URL"
@@ -83,8 +128,8 @@ const Addplants = () => {
               <label className="label font-bold">Category</label>
               <select
                 className="border rounded-lg px-3 py-2 mt-1 mb-5 text-sm w-full text-black focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
-                id="plants"
-                name="plants"
+                id="category"
+                name="category"
               >
                 <option value="Succulents 🌵">Succulents 🌵</option>
                 <option value="Ferns 🌿">Ferns 🌿</option>
@@ -102,6 +147,26 @@ const Addplants = () => {
                 name="Description"
                 className="input w-full textarea"
                 placeholder="Enter Plant details"
+              />
+            </fieldset>
+            <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
+              <label className="label font-bold">User Name</label>
+              <input
+                type="text"
+                className="input w-full"
+                name="Username"
+                value={Userdata?.name}
+                placeholder="Name Of User"
+              />
+            </fieldset>
+            <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
+              <label className="label font-bold">User Email</label>
+              <input
+                type="email"
+                className="input w-full"
+                name="email"
+                value={Userdata?.email}
+                placeholder="User Email"
               />
             </fieldset>
           </div>

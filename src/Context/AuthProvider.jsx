@@ -4,6 +4,8 @@ import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
   signInWithEmailAndPassword,
+  signInWithPopup,
+  GoogleAuthProvider,
   signOut,
 } from "firebase/auth";
 import { auth } from "../../firebase/firebase_init";
@@ -21,6 +23,12 @@ const AuthProvider = ({ children }) => {
     return signInWithEmailAndPassword(auth, email, password);
   };
 
+  // Sign With Google
+  const provider = new GoogleAuthProvider();
+  const SignWithGoogle = () => {
+    return signInWithPopup(auth, provider);
+  };
+
   const logout = () => {
     setloading(true);
     signOut(auth);
@@ -28,7 +36,7 @@ const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      console.log(currentUser);
+      // console.log(currentUser);
       setuser(currentUser);
       setloading(false);
     });
@@ -38,11 +46,25 @@ const AuthProvider = ({ children }) => {
     };
   }, []);
 
+  const [Userdata, setUserdata] = useState([]);
+
+  // console.log(Userdata);
+  useEffect(() => {
+    if (!user?.email || Userdata.length > 0) return;
+    const encodedEmail = encodeURIComponent(user.email);
+    fetch(`http://localhost:3000/plants/${encodedEmail}`)
+      .then((res) => res.json())
+      .then((data) => setUserdata(data));
+  }, [user?.email, Userdata.length]);
+
   const userInfo = {
     signup,
     signin,
+    SignWithGoogle,
     user,
     loading,
+    Userdata,
+    setUserdata,
     logout,
   };
 

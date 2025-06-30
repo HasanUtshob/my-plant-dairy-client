@@ -107,7 +107,7 @@ const Navber = () => {
               <a className="justify-between">{Userdata?.name}</a>
             </li>
             <li>
-              <a>My Profile</a>
+              <Link to={"/myprofile"}>My Profile</Link>
             </li>
             <li>
               <Link onClick={handlesignout}>Logout</Link>
