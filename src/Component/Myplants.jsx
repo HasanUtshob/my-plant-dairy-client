@@ -58,17 +58,17 @@ const Myplants = () => {
           </div>
           <div className="">
             <div className="flex flex-col gap-3">
-              <Link to={`/plantdetails/${plants._id}`}>
+              <Link to={`/plantdetails/${plants?._id}`}>
                 <button className="btn">
                   <FaRegEye size={24} />
                 </button>
               </Link>
-              <Link to={`/plantupdate/${plants._id}`}>
+              <Link to={`/plantupdate/${plants?._id}`}>
                 <button className="btn">
                   <FaRegEdit size={24} />
                 </button>
               </Link>
-              <button onClick={() => handleDelete(plants._id)} className="btn">
+              <button onClick={() => handleDelete(plants?._id)} className="btn">
                 <MdDelete size={24} />
               </button>
             </div>

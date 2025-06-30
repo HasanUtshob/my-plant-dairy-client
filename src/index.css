@@ -1,6 +1,14 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
+@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap");
+
+.dancing-script {
+  font-family: "dns", cursive;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
 @keyframes fade-in-up {
   0% {
     opacity: 0;
@@ -20,6 +28,6 @@
 }
 
 .active {
-  background-color: gray;
-  color: aliceblue;
+  background-color: gainsboro;
+  font-weight: 700;
 }

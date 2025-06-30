@@ -22,7 +22,7 @@ const PlantsCard = ({ data }) => {
             </div>
             <div className="">
               <div className="flex flex-col gap-3">
-                <Link to={``}>
+                <Link to={`/plantdetails/${plants._id}`}>
                   <button className="btn btn-info">Details</button>
                 </Link>
               </div>
