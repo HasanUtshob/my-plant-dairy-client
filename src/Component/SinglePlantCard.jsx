@@ -8,7 +8,7 @@ const SinglePlantCard = ({ data }) => {
           <figure className="w-150 rounded-4xl p-5 shadow-2xl">
             <img className="w-full rounded-4xl" src={data.img} alt="" />
           </figure>
-          <div className="text-gray-600">
+          <div className="text-gray-600 space-y-2">
             <h2 className="card-title text-2xl">{data.name}</h2>
             <h2 className="font-medium">Category: {data.category}</h2>
             <h2 className="font-medium">Plant Water: {data.plantsWater}</h2>
