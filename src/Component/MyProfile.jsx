@@ -54,7 +54,7 @@ const MyProfile = () => {
   };
 
   return (
-    <div className="max-w-xl my-24 mx-auto mt-10 p-6 bg-white shadow-lg rounded-3xl relative">
+    <div className="max-w-xl my-30 mx-auto  p-6 bg-white shadow-lg rounded-3xl relative">
       {/* Profile Info */}
       <div className="flex items-center justify-between mb-4">
         <div>
