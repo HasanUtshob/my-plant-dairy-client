@@ -135,6 +135,7 @@ const Addplants = () => {
                 <option value="Ferns 🌿">Ferns 🌿</option>
                 <option value="Flowering Plants 🌸">Flowering Plants 🌸</option>
                 <option value="Herbs 🌱">Herbs 🌱</option>
+                <option value="🍋 Fruit Plants">🍋 Fruit Plants</option>
                 <option value="Climbers & Creepers 🍇">
                   Climbers & Creepers 🍇
                 </option>
