@@ -19,12 +19,14 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        loader: () => fetch("http://localhost:3000/plants"),
+        loader: () =>
+          fetch("https://plant-tracker-server-five.vercel.app/plants"),
         Component: Home,
       },
       {
         path: "/allplants",
-        loader: () => fetch("http://localhost:3000/plants"),
+        loader: () =>
+          fetch("https://plant-tracker-server-five.vercel.app/plants"),
         Component: Allplants,
       },
       {
@@ -54,7 +56,9 @@ export const router = createBrowserRouter([
       {
         path: "/plantdetails/:id",
         loader: ({ params }) =>
-          fetch(`http://localhost:3000/plantdetails/${params.id}`),
+          fetch(
+            `https://plant-tracker-server-five.vercel.app/plantdetails/${params.id}`
+          ),
         element: (
           <Privateroutes>
             <PlantDetails></PlantDetails>
@@ -64,7 +68,9 @@ export const router = createBrowserRouter([
       {
         path: "/plantupdate/:id",
         loader: ({ params }) =>
-          fetch(`http://localhost:3000/plantupdate/${params.id}`),
+          fetch(
+            `https://plant-tracker-server-five.vercel.app/plantupdate/${params.id}`
+          ),
         element: (
           <Privateroutes>
             <PlantUpdate></PlantUpdate>

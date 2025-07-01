@@ -24,7 +24,7 @@ const PlantUpdate = () => {
     const updatePlant = Object.fromEntries(Plant.entries());
 
     // send database
-    fetch(`http://localhost:3000/plantupdate/${_id}`, {
+    fetch(`https://plant-tracker-server-five.vercel.app/plantupdate/${_id}`, {
       method: "PUT",
       headers: {
         "content-type": "application/json",
@@ -47,21 +47,23 @@ const PlantUpdate = () => {
       });
   };
   return (
-    <section className="w-10/12 mx-auto my-24 p-24 bg-[#F4F3F0]">
-      <div className="  text-center space-y-2 p-5">
-        <h1 className="text-4xl font-bold">Update Our Plant</h1>
-        <p>
+    <section className="w-11/12 md:w-10/12 mx-auto my-16 md:my-24 p-6 md:p-24 bg-[#F4F3F0] rounded-xl">
+      <div className="text-center space-y-2 p-4 md:p-5">
+        <h1 className="text-3xl md:text-4xl font-bold">Update Our Plant</h1>
+        <p className="text-sm md:text-base text-gray-700">
           Planting a tree is one of the simplest yet most powerful acts to help
           the environment. Trees provide oxygen, improve air quality, support
-          wildlife, and fight climate change. Whether its in a pot or garden,
+          wildlife, and fight climate change. Whether it's in a pot or garden,
           planting connects us with nature and creates a greener, healthier, and
           more beautiful world.
         </p>
       </div>
-      <div className="">
+
+      <div>
         <form onSubmit={handleUpdatePlants}>
-          <div className="grid grid-cols-2 gap-4">
-            <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* Each Fieldset */}
+            <fieldset className="bg-base-200 border border-base-300 rounded-box p-4">
               <label className="label font-bold">Plant Name</label>
               <input
                 type="text"
@@ -71,7 +73,8 @@ const PlantUpdate = () => {
                 placeholder="Name of Plant"
               />
             </fieldset>
-            <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4 my-2">
+
+            <fieldset className="bg-base-200 border border-base-300 rounded-box p-4">
               <label className="label font-bold">Photo Url</label>
               <input
                 type="url"
@@ -79,49 +82,53 @@ const PlantUpdate = () => {
                 placeholder="https://"
                 name="img"
                 defaultValue={img}
-                className="w-full py-2 input"
+                className="input w-full"
                 pattern="^(https?://)?([a-zA-Z0-9]([a-zA-Z0-9\-].*[a-zA-Z0-9])?\.)+[a-zA-Z].*$"
                 title="Must be valid URL"
               />
             </fieldset>
-            <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
+
+            <fieldset className="bg-base-200 border border-base-300 rounded-box p-4">
               <label className="label font-bold">Last Watered Date</label>
               <input
-                className="border rounded-lg px-3 py-2 mt-1 mb-5 text-sm w-full  text-black focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                className="input w-full"
                 type="date"
                 id="lastWaterDate"
                 name="lastWaterDate"
                 defaultValue={lastWaterDate}
               />
             </fieldset>
-            <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
+
+            <fieldset className="bg-base-200 border border-base-300 rounded-box p-4">
               <label className="label font-bold">Next Watered Date</label>
               <input
-                className="border rounded-lg px-3 py-2 mt-1 mb-5 text-sm w-full  text-black focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                className="input w-full"
                 type="date"
                 id="NextWaterDate"
                 name="NextWaterDate"
                 defaultValue={NextWaterDate}
               />
             </fieldset>
-            <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
-              <label className="label font-bold"> Watering Frequency</label>
+
+            <fieldset className="bg-base-200 border border-base-300 rounded-box p-4">
+              <label className="label font-bold">Watering Frequency</label>
               <select
-                className="border rounded-lg px-3 py-2 mt-1 mb-5 text-sm w-full text-black focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                className="input w-full"
                 id="plantsWater"
                 name="plantsWater"
                 defaultValue={plantsWater}
               >
                 <option value="daily">Daily</option>
                 <option value="every 2 days">Every 2 Days</option>
-                <option value="every 3 days">Every 3 days</option>
-                <option value="When soil is dry">When soil is Dry </option>
+                <option value="every 3 days">Every 3 Days</option>
+                <option value="When soil is dry">When Soil is Dry</option>
               </select>
             </fieldset>
-            <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
+
+            <fieldset className="bg-base-200 border border-base-300 rounded-box p-4">
               <label className="label font-bold">Care Level</label>
               <select
-                className="border rounded-lg px-3 py-2 mt-1 mb-5 text-sm w-full text-black focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                className="input w-full"
                 id="plantsCare"
                 name="plantsCare"
                 defaultValue={plantsCare}
@@ -131,22 +138,24 @@ const PlantUpdate = () => {
                 <option value="difficult">Difficult</option>
               </select>
             </fieldset>
-            <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
+
+            <fieldset className="bg-base-200 border border-base-300 rounded-box p-4">
               <label className="label font-bold">Health Status</label>
               <select
-                className="border rounded-lg px-3 py-2 mt-1 mb-5 text-sm w-full text-black focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                className="input w-full"
                 id="HealthStatus"
                 name="HealthStatus"
               >
-                <option value="easy">Very Good</option>
-                <option value="moderate">Medium</option>
-                <option value="difficult">Very Bad</option>
+                <option value="very-good">Very Good</option>
+                <option value="medium">Medium</option>
+                <option value="very-bad">Very Bad</option>
               </select>
             </fieldset>
-            <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
+
+            <fieldset className="bg-base-200 border border-base-300 rounded-box p-4">
               <label className="label font-bold">Category</label>
               <select
-                className="border rounded-lg px-3 py-2 mt-1 mb-5 text-sm w-full text-black focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                className="input w-full"
                 id="category"
                 name="category"
                 defaultValue={category}
@@ -160,21 +169,27 @@ const PlantUpdate = () => {
                 </option>
               </select>
             </fieldset>
-            <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-4">
+
+            <fieldset className="bg-base-200 border border-base-300 rounded-box p-4 col-span-1 md:col-span-2">
               <label className="label font-bold">Description</label>
               <input
                 type="text"
                 name="Description"
                 defaultValue={Description}
-                className="input w-full textarea"
+                className="input w-full"
                 placeholder="Enter Plant details"
               />
             </fieldset>
           </div>
 
-          <button className="btn btn-block" type="submit">
-            Submit
-          </button>
+          <div className="mt-6">
+            <button
+              className="btn btn-primary w-full md:w-auto px-6"
+              type="submit"
+            >
+              Submit
+            </button>
+          </div>
         </form>
       </div>
     </section>

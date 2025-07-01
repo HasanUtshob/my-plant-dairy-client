@@ -10,7 +10,7 @@ const Addplants = () => {
   useEffect(() => {
     if (!user?.email || Userdata) return;
     const encodedEmail = encodeURIComponent(user.email);
-    fetch(`http://localhost:3000/users/${encodedEmail}`)
+    fetch(`https://plant-tracker-server-five.vercel.app/users/${encodedEmail}`)
       .then((res) => res.json())
       .then((data) => setUserdata(data));
   }, [user?.email, Userdata]);
@@ -24,7 +24,7 @@ const Addplants = () => {
 
     // send Data our Database
 
-    fetch("http://localhost:3000/plants", {
+    fetch("https://plant-tracker-server-five.vercel.app/plants", {
       method: "POST",
       headers: {
         "content-type": "application/json",

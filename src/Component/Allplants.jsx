@@ -7,7 +7,7 @@ const Allplants = () => {
   const { loading, setloading } = use(AuthContext);
   const data = useLoaderData();
   const [Plants, setPlants] = useState(data);
-
+  const plantsArray = Array.isArray(Plants) ? Plants : [];
   useEffect(() => {
     setPlants(data);
     setloading(false);
@@ -30,7 +30,7 @@ const Allplants = () => {
 
       {/* Plant Cards */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-        {Plants?.map((plant) => (
+        {plantsArray?.map((plant) => (
           <div
             key={plant._id}
             className="w-full mx-auto flex flex-col md:flex-row gap-4 items-center shadow-lg p-5 bg-[#F4F3F0] rounded-2xl"

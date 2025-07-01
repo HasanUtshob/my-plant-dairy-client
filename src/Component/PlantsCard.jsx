@@ -4,8 +4,9 @@ import { Tooltip } from "react-tooltip";
 
 const PlantsCard = ({ data }) => {
   // console.log(data);
+  const plantsArray = Array.isArray(data) ? data : [];
 
-  const visiblePlants = data.slice(0, 6);
+  const visiblePlants = plantsArray.slice(0, 6);
   return (
     <div className="px-4 md:px-0">
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6 my-10 justify-center">

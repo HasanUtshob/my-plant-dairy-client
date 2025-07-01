@@ -14,7 +14,7 @@ const MyProfile = () => {
   useEffect(() => {
     if (!user?.email) return;
     const encodedEmail = encodeURIComponent(user.email);
-    fetch(`http://localhost:3000/users/${encodedEmail}`)
+    fetch(`https://plant-tracker-server-five.vercel.app/users/${encodedEmail}`)
       .then((res) => res.json())
       .then((data) => {
         setUserdata(data);
@@ -31,13 +31,16 @@ const MyProfile = () => {
 
     // send database
 
-    await fetch(`http://localhost:3000/profileupdate/${id}`, {
-      method: "PUT",
-      headers: {
-        "content-type": "application/json",
-      },
-      body: JSON.stringify(updateUser),
-    })
+    await fetch(
+      `https://plant-tracker-server-five.vercel.app/profileupdate/${id}`,
+      {
+        method: "PUT",
+        headers: {
+          "content-type": "application/json",
+        },
+        body: JSON.stringify(updateUser),
+      }
+    )
       .then((res) => res.json())
       .then((data) => {
         // console.log(data);

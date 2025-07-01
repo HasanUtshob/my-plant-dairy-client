@@ -10,7 +10,7 @@ const Navber = () => {
   useEffect(() => {
     if (!user?.email || Userdata) return;
     const encodedEmail = encodeURIComponent(user.email);
-    fetch(`http://localhost:3000/users/${encodedEmail}`)
+    fetch(`https://plant-tracker-server-five.vercel.app/users/${encodedEmail}`)
       .then((res) => res.json())
       .then((data) => setUserdata(data));
   }, [user?.email, Userdata]);

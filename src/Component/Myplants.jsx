@@ -7,6 +7,8 @@ import Swal from "sweetalert2";
 
 const Myplants = () => {
   const { Userdata, setUserdata } = use(AuthContext);
+  const plantsArray = Array.isArray(Userdata) ? Userdata : [];
+
   const handleDelete = (id) => {
     Swal.fire({
       title: "Are you sure?",
@@ -18,7 +20,7 @@ const Myplants = () => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`http://localhost:3000/myplants/${id}`, {
+        fetch(`https://plant-tracker-server-five.vercel.app/myplants/${id}`, {
           method: "DELETE",
         })
           .then((res) => res.json())
@@ -46,7 +48,7 @@ const Myplants = () => {
       </section>
 
       <section className="w-11/12 md:w-10/12 mx-auto my-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-        {Userdata.map((plants) => (
+        {plantsArray.map((plants) => (
           <div
             key={plants._id}
             className="w-full flex flex-col md:flex-row gap-5 items-center shadow-lg p-5 bg-[#F4F3F0] rounded-2xl"

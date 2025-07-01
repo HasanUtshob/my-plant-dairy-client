@@ -35,7 +35,7 @@ const Login = () => {
 
         // update database
 
-        fetch("http://localhost:3000/users", {
+        fetch("https://plant-tracker-server-five.vercel.app/users", {
           method: "PATCH",
           headers: {
             "content-type": "application/json",
@@ -70,7 +70,7 @@ const Login = () => {
           photo: result.user?.photoURL,
         };
 
-        fetch("http://localhost:3000/users", {
+        fetch("https://plant-tracker-server-five.vercel.app/users", {
           method: "POST",
           headers: {
             "content-type": "application/json",

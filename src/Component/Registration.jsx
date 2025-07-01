@@ -36,7 +36,7 @@ const Registration = () => {
           ...restFormData,
         };
 
-        fetch("http://localhost:3000/users", {
+        fetch("https://plant-tracker-server-five.vercel.app/users", {
           method: "POST",
           headers: {
             "content-type": "application/json",

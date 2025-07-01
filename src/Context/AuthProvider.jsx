@@ -52,7 +52,7 @@ const AuthProvider = ({ children }) => {
   useEffect(() => {
     if (!user?.email || Userdata.length > 0) return;
     const encodedEmail = encodeURIComponent(user.email);
-    fetch(`http://localhost:3000/plants/${encodedEmail}`)
+    fetch(`https://plant-tracker-server-five.vercel.app/plants/${encodedEmail}`)
       .then((res) => res.json())
       .then((data) => setUserdata(data));
   }, [user?.email, Userdata.length]);
