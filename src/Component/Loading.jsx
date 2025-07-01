@@ -2,8 +2,10 @@ import React from "react";
 
 const Loading = () => {
   return (
-    <div className="w-10/12 mx-auto">
-      <span className="loading loading-bars loading-xl"></span>
+    <div className="flex justify-center items-center">
+      <div>
+        <span className="loading loading-bars loading-xl"></span>
+      </div>
     </div>
   );
 };

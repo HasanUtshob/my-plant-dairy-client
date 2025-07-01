@@ -1,44 +1,63 @@
-import React from "react";
+import React, { use, useEffect, useState } from "react";
 import { Link, useLoaderData } from "react-router";
+import { AuthContext } from "../Context/AuthContext";
+import Loading from "./Loading";
 
 const Allplants = () => {
+  const { loading, setloading } = use(AuthContext);
   const data = useLoaderData();
-  // const handleDetails = (id) => {
-  //   console.log(id);
-  //   fetch(`http://localhost:5173//details/${id}`)
-  //     .then((res) => res.json())
-  //     .then((data) => console.log(data));
-  // };
+  const [Plants, setPlants] = useState(data);
+
+  useEffect(() => {
+    setPlants(data);
+    setloading(false);
+  }, [data, setloading]);
+
+  if (loading) {
+    return (
+      <>
+        <Loading></Loading>
+      </>
+    );
+  }
+
   return (
-    <div className="w-10/12 mx-auto">
-      <section className="w-10/12 mx-auto my-10 text-center space-y-2">
-        <h1 className="text-4xl font-bold">All Plants</h1>
+    <div className="w-11/12 md:w-10/12 mx-auto">
+      {/* Header */}
+      <section className="text-center mt-10 mb-6">
+        <h1 className="text-3xl md:text-4xl font-bold">All Plants</h1>
       </section>
-      <section></section>
-      <section className="space-y-5 gap-5 my-10 justify-center grid grid-cols-2">
-        {data.map((plants) => (
-          <div className=" w-[550px] flex gap-4 justify-between items-center shadow-lg p-5 bg-[#F4F3F0] rounded-2xl">
-            <figure className="w-[150px] p-5 shadow-2xl rounded-2xl">
-              <img className="w-full" src={plants?.img} alt="plants" />
+
+      {/* Plant Cards */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        {Plants?.map((plant) => (
+          <div
+            key={plant._id}
+            className="w-full mx-auto flex flex-col md:flex-row gap-4 items-center shadow-lg p-5 bg-[#F4F3F0] rounded-2xl"
+          >
+            {/* Image */}
+            <figure className="w-full md:w-[150px]">
+              <img
+                className="w-full h-[200px] object-cover rounded-xl"
+                src={plant?.img}
+                alt="plants"
+              />
             </figure>
-            <div className="">
-              <h2 className="card-title text-2xl">{plants?.name}</h2>
-              <h2 className="font-medium">Categorie: {plants?.category}</h2>
-              <h2 className="font-medium">
-                Water Frequency: {plants?.plantsWater}
-              </h2>
+
+            {/* Info */}
+            <div className="flex-1 space-y-1 text-center md:text-left text-black">
+              <h2 className="text-xl font-semibold">{plant?.name}</h2>
+              <p className="text-sm font-medium">Category: {plant?.category}</p>
+              <p className="text-sm font-medium">
+                Water Frequency: {plant?.plantsWater}
+              </p>
             </div>
-            <div className="">
-              <div className="flex flex-col gap-3">
-                <Link to={`/plantdetails/${plants._id}`}>
-                  <button
-                    // onClick={() => handleDetails(plants._id)}
-                    className="btn btn-info"
-                  >
-                    Details
-                  </button>
-                </Link>
-              </div>
+
+            {/* Button */}
+            <div className="mt-3 md:mt-0">
+              <Link to={`/plantdetails/${plant._id}`}>
+                <button className="btn btn-info">Details</button>
+              </Link>
             </div>
           </div>
         ))}

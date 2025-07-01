@@ -4,7 +4,7 @@ import SinglePlantCard from "./SinglePlantCard";
 
 const PlantDetails = () => {
   const data = useLoaderData();
-  console.log(data);
+  // console.log(data);
   return (
     <div className="">
       <SinglePlantCard data={data}></SinglePlantCard>

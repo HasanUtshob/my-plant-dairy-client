@@ -9,8 +9,8 @@ const MistakeSection = () => {
           Top 5 Plant Care Mistakes
         </h1>
       </div>
-      <section className="w-10/12 mx-auto flex justify-center gap-5 items-center">
-        <div className="w-[400px] p-10 shadow-2xl rounded-2xl">
+      <section className="w-10/12 mx-auto md:flex justify-center gap-5 items-center">
+        <div className="md:w-[400px] mb-2 md:mb-0 p-10 shadow-2xl rounded-2xl">
           <Lottie animationData={Lottee1} loop={true}></Lottie>
         </div>
         <div>

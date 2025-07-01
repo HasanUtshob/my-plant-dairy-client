@@ -25,7 +25,7 @@ const Registration = () => {
     // send data firebase
     signup(email, password)
       .then((result) => {
-        console.log(result);
+        // console.log(result);
 
         //   send data our database
 
@@ -54,7 +54,6 @@ const Registration = () => {
                 timer: 1500,
               });
             }
-            console.log(data);
           });
         form.reset;
       })

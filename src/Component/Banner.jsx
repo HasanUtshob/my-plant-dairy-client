@@ -57,18 +57,21 @@ const Banner = () => {
       >
         {slides.map((slide, idx) => (
           <SwiperSlide key={idx}>
-            <div className="relative h-80 md:h-[600px] w-full">
+            <div className="relative w-full h-[300px] md:h-[500px]">
+              {/* 🖼 Background Image */}
               <img
                 src={slide.image}
                 alt={slide.title}
-                className="w-full h-220 object-cover rounded-md"
+                className="w-full h-full object-cover rounded-md"
               />
-              <div className="absolute top-90  justify-center text-justify inset-0 px-4">
-                <div className=" bg-base-100 inline-block p-5 border-4 border-amber-600 opacity-90 rounded-4xl">
-                  <h2 className="text-2xl md:text-4xl font-bold text-black mb-2 animate-fade-in-up">
+
+              {/* 🧾 Overlay Content */}
+              <div className="absolute inset-0 flex items-center justify-center px-4">
+                <div className="bg-base-100/90 p-6 border-4 border-amber-600 rounded-2xl max-w-xl text-center">
+                  <h2 className="text-xl md:text-4xl font-bold text-black mb-2 animate-fade-in-up">
                     {slide.title}
                   </h2>
-                  <p className="text-gray-400 font-bold text-sm md:text-lg max-w-md animate-fade-in-up delay-200">
+                  <p className="text-gray-500 font-medium text-sm md:text-lg animate-fade-in-up delay-200">
                     {slide.description}
                   </p>
                 </div>

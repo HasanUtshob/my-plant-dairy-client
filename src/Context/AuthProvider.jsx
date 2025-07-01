@@ -63,6 +63,7 @@ const AuthProvider = ({ children }) => {
     SignWithGoogle,
     user,
     loading,
+    setloading,
     Userdata,
     setUserdata,
     logout,

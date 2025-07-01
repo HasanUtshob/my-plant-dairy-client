@@ -41,9 +41,7 @@ const Login = () => {
             "content-type": "application/json",
           },
           body: JSON.stringify(userInfo),
-        })
-          .then((res) => res.json())
-          .then((data) => console.log(data));
+        }).then((res) => res.json());
       })
       .catch((error) => {
         Swal.fire({
@@ -61,7 +59,7 @@ const Login = () => {
   const handleSigninGoogle = () => {
     SignWithGoogle()
       .then((result) => {
-        console.log(result.user);
+        // console.log(result.user);
         const form = location?.state?.form?.pathname || "/";
         navigate(form, { replace: true });
         const userInfo = {

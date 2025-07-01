@@ -1,12 +1,26 @@
-# React + Vite
+# GreenThumb - Plant Care Management Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[Live Demo 🌿](https://my-plant-dairy.web.app/)
 
-Currently, two official plugins are available:
+GreenThumb is a user-friendly web application designed to help plant enthusiasts manage their plants effortlessly. Whether you are a beginner or a seasoned gardener, GreenThumb helps you keep track of watering schedules, care levels, and plant details all in one place.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## Expanding the ESLint configuration
+- **Add & Manage Plants:** Easily add new plants with details like watering frequency, care level, and health status.
+- **Personalized Plant Dashboard:** View your plants in a clean, responsive dashboard with quick access to plant details and edit options.
+- **Watering Schedule Tracker:** Keep track of last and next watering dates to ensure your plants stay healthy and hydrated.
+- **User Authentication:** Secure login and registration system to keep your plant data private and personalized.
+- **Dark Mode Support:** Enjoy a comfortable viewing experience with light/dark mode toggle integrated into the navigation bar.
+- **Responsive Design:** Fully responsive layout ensures seamless use across desktops, tablets, and mobile devices.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Technologies Used
+
+- React.js with React Router
+- Tailwind CSS and DaisyUI
+- MongoDB (or your chosen database)
+- Node.js & Express (backend API)
+- React Icons
+
+---
+
+Feel free to contribute or open issues! Happy gardening! 🌱🌸

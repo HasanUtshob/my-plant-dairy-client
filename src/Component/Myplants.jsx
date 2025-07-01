@@ -41,44 +41,56 @@ const Myplants = () => {
   };
   return (
     <>
-      <section className="w-10/12 mx-auto my-10 text-center space-y-2">
-        <h1 className="text-4xl font-bold">All Plants</h1>
+      <section className="w-11/12 md:w-10/12 mx-auto my-10 text-center space-y-2">
+        <h1 className="text-3xl md:text-4xl font-bold">My Plants</h1>
       </section>
-      <section className="w-10/12 mx-auto my-10 space-y-5 gap-5 justify-center grid grid-cols-2">
+
+      <section className="w-11/12 md:w-10/12 mx-auto my-10 grid grid-cols-1 md:grid-cols-2 gap-6">
         {Userdata.map((plants) => (
           <div
             key={plants._id}
-            className=" w-[550px] flex justify-between gap-5 items-center shadow-lg p-5 bg-[#F4F3F0] rounded-2xl"
+            className="w-full flex flex-col md:flex-row gap-5 items-center shadow-lg p-5 bg-[#F4F3F0] rounded-2xl"
           >
-            <figure className="w-[150px] p-5 shadow-2xl rounded-2xl">
-              <img className="w-full" src={plants?.img} alt="Movie" />
+            {/* Image */}
+            <figure className="w-full md:w-[150px] p-3 md:p-5 shadow-2xl rounded-2xl">
+              <img
+                className="w-full h-40 md:h-auto object-cover rounded-xl"
+                src={plants?.img}
+                alt="plant"
+              />
             </figure>
-            <div className="">
-              <h2 className="card-title text-2xl">{plants?.name}</h2>
-              <h2 className="font-medium">Categorie: {plants?.category}</h2>
-              <h2 className="font-medium">
-                Water Frequency : {plants?.plantsWater}
+
+            {/* Info */}
+            <div className="flex-1 space-y-1 text-center md:text-left">
+              <h2 className="text-xl md:text-2xl font-semibold text-black">
+                {plants?.name}
               </h2>
+              <p className="font-medium text-black">
+                Category: {plants?.category}
+              </p>
+              <p className="font-medium text-black">
+                Water Frequency: {plants?.plantsWater}
+              </p>
             </div>
-            <div className="">
-              <div className="flex flex-col gap-3">
-                <Link to={`/plantdetails/${plants?._id}`}>
-                  <button className="btn">
-                    <FaRegEye size={24} />
-                  </button>
-                </Link>
-                <Link to={`/plantupdate/${plants?._id}`}>
-                  <button className="btn">
-                    <FaRegEdit size={24} />
-                  </button>
-                </Link>
-                <button
-                  onClick={() => handleDelete(plants?._id)}
-                  className="btn"
-                >
-                  <MdDelete size={24} />
+
+            {/* Buttons */}
+            <div className="flex gap-2 mt-3 md:mt-0">
+              <Link to={`/plantdetails/${plants?._id}`}>
+                <button className="btn btn-sm md:btn-md">
+                  <FaRegEye size={18} />
                 </button>
-              </div>
+              </Link>
+              <Link to={`/plantupdate/${plants?._id}`}>
+                <button className="btn btn-sm md:btn-md">
+                  <FaRegEdit size={18} />
+                </button>
+              </Link>
+              <button
+                onClick={() => handleDelete(plants?._id)}
+                className="btn btn-sm md:btn-md"
+              >
+                <MdDelete size={18} />
+              </button>
             </div>
           </div>
         ))}

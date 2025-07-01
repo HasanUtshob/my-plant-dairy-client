@@ -2,57 +2,36 @@ import React from "react";
 
 const SinglePlantCard = ({ data }) => {
   return (
-    <div className="flex items-center justify-center">
-      <section className=" p-24 gap-10 bg-white rounded-xl shadow-lg flex  justify-center">
-        <div className="flex p-5 items-center gap-10 bg-[#F4F3F0]  rounded-2xl">
-          <figure className="w-150 rounded-4xl p-5 shadow-2xl">
-            <img className="w-full rounded-4xl" src={data.img} alt="" />
+    <div className="flex items-center justify-center px-4 md:px-0">
+      <section className="p-6 md:p-12 lg:p-24 bg-white rounded-xl shadow-lg w-full max-w-6xl">
+        <div className="flex flex-col lg:flex-row items-center gap-8 bg-[#F4F3F0] p-5 rounded-2xl">
+          {/* Image */}
+          <figure className="w-full lg:w-[250px]">
+            <img
+              className="w-full h-[250px] md:h-[300px] object-cover rounded-2xl shadow-2xl"
+              src={data.img}
+              alt={data.name}
+            />
           </figure>
-          <div className="text-gray-600 space-y-2">
-            <h2 className="card-title text-2xl">{data.name}</h2>
-            <h2 className="font-medium">Category: {data.category}</h2>
-            <h2 className="font-medium">Plant Water: {data.plantsWater}</h2>
-            <h2 className="font-medium">Plant Care: {data.plantsCare}</h2>
-            <h2 className="font-medium">
-              Last Water Date: {data.lastWaterDate}
-            </h2>
-            <h1 className="font-medium">
-              Next Water Date: {data.NextWaterDate}
-            </h1>
+
+          {/* Text Info */}
+          <div className="text-gray-700 space-y-2 w-full">
+            <h2 className="text-2xl md:text-3xl font-bold">{data.name}</h2>
+            <p className="font-medium">Category: {data.category}</p>
+            <p className="font-medium">Plant Water: {data.plantsWater}</p>
+            <p className="font-medium">Plant Care: {data.plantsCare}</p>
+            <p className="font-medium">Last Water Date: {data.lastWaterDate}</p>
+            <p className="font-medium">
+              Next Water Date: {data.NextWaterDate || "N/A"}
+            </p>
             <p>
-              <span className="font-medium">Description:</span>{" "}
+              <span className="font-semibold">Description:</span>{" "}
               {data.Description}
             </p>
           </div>
         </div>
       </section>
     </div>
-
-    // <div>
-    //   <section className="mx-auto grid grid-cols-2">
-    //     <div className="flex items-center gap-10 shadow-lg p-5 bg-[#F4F3F0] rounded-2xl">
-    //       <figure className="w-250">
-    //         <img className="w-full" src={data.img} alt="" />
-    //       </figure>
-    //       <div className="text-gray-600">
-    //         <h2 className="card-title text-2xl">{data.name}</h2>
-    //         <h2 className="font-medium">Categorie: {data.category}</h2>
-    //         <h2 className="font-medium">plants Water: {data.plantsWater}</h2>
-    //         <h2 className="font-medium">plants Care: {data.plantsCare}</h2>
-    //         <h2 className="font-medium">
-    //           last Water Date: {data.lastWaterDate}
-    //         </h2>
-    //         <h1 className="font-medium">
-    //           Next Water Date: {data.NextWaterDate}
-    //         </h1>
-    //         <p>
-    //           <span className="font-medium">Description :</span>{" "}
-    //           {data.Description}
-    //         </p>
-    //       </div>
-    //     </div>
-    //   </section>
-    // </div>
   );
 };
 
