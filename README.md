@@ -2,7 +2,7 @@
 
 [Live Demo 🌿](https://my-plant-dairy.web.app/)
 
-GreenThumb is a user-friendly web application designed to help plant enthusiasts manage their plants effortlessly. Whether you are a beginner or a seasoned gardener, GreenThumb helps you keep track of watering schedules, care levels, and plant details all in one place.
+My Plant My Dairy is a user-friendly web application designed to help plant enthusiasts manage their plants effortlessly. Whether you are a beginner or a seasoned gardener, My Plant My Dairy helps you keep track of watering schedules, care levels, and plant details all in one place.
 
 ## Features
 
