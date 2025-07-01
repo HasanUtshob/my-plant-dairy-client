@@ -1,4 +1,4 @@
-# GreenThumb - Plant Care Management Website
+# My Plant My Dairy - Plant Care Management Website
 
 [Live Demo 🌿](https://my-plant-dairy.web.app/)
 
@@ -23,4 +23,4 @@ GreenThumb is a user-friendly web application designed to help plant enthusiasts
 
 ---
 
-Feel free to contribute or open issues! Happy gardening! 🌱🌸
+Happy gardening! 🌱🌸
